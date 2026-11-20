@@ -7,12 +7,12 @@
   --accent: #d2452f;
   --dot: rgba(31, 28, 24, .13);
 
-  --t1: #f3c9bd; /* faded red */
-  --t2: #c9dfe8; /* sky */
-  --t3: #f4dd9c; /* mustard */
-  --t4: #d3e3c2; /* grass */
-  --t5: #c9dfe8;
-  --t6: #f3c9bd;
+  /* file-folder colors: manila, kraft, dusty blue, pale blue */
+  --f-manila: #ece2d0;
+  --f-kraft: #d9c19b;
+  --f-blue: #a9c4de;
+  --f-sky: #c4d8ec;
+  --paper: #fffdf7;
 
   --wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
   --wobble-2: 15px 225px 15px 255px / 255px 15px 225px 15px;
@@ -30,12 +30,11 @@
     --line: #34302a;
     --accent: #f06a52;
     --dot: rgba(241, 233, 214, .1);
-    --t1: #4a2a24;
-    --t2: #24384a;
-    --t3: #4a3d1c;
-    --t4: #2c3d22;
-    --t5: #24384a;
-    --t6: #4a2a24;
+    --f-manila: #3a342a;
+    --f-kraft: #4a3c27;
+    --f-blue: #26384b;
+    --f-sky: #2d4054;
+    --paper: #24221e;
   }
 }
 
@@ -181,69 +180,121 @@ section { padding: 48px 24px; }
   z-index: -1;
 }
 
-/* ---------- work grid ---------- */
+/* ---------- work grid: file folders ---------- */
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px 32px;
+  gap: 56px 36px;
 }
 
-.card { display: flex; flex-direction: column; gap: 18px; }
+.folder {
+  --fc: var(--f-manila);
+  position: relative;
+  padding-top: 132px; /* room for the sheet peeking out */
+}
+.f2 { --fc: var(--f-kraft); }
+.f3 { --fc: var(--f-blue); }
+.f4 { --fc: var(--f-sky); }
+.f5 { --fc: var(--f-kraft); }
+.f6 { --fc: var(--f-manila); }
 
-.thumb {
-  aspect-ratio: 16 / 10;
-  border: 2.5px solid var(--ink);
-  border-radius: var(--wobble);
-  box-shadow: 5px 5px 0 var(--ink);
+/* the sheet tucked inside the folder */
+.paper {
+  position: absolute;
+  top: 0;
+  left: 14%;
+  width: 64%;
+  height: 190px;
+  z-index: 1;
   display: grid;
   place-items: center;
   overflow: hidden;
-  position: relative;
-  /* newsprint ben-day dots */
-  background-image: radial-gradient(var(--dot) 1.6px, transparent 1.8px);
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 1.4px, transparent 1.6px);
   background-size: 9px 9px;
-  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s;
-}
-.card:nth-child(even) .thumb { border-radius: var(--wobble-2); }
-.card:hover .thumb { transform: translate(-2px, -4px) rotate(-.8deg); box-shadow: 7px 9px 0 var(--ink); }
-.card:nth-child(even):hover .thumb { transform: translate(-2px, -4px) rotate(.8deg); }
-
-.thumb span {
-  font-family: var(--hand);
-  font-size: clamp(36px, 6vw, 56px);
-  color: var(--ink);
-  background: var(--bg);
   border: 2.5px solid var(--ink);
-  border-radius: var(--wobble);
-  padding: 4px 22px 0;
-  transform: rotate(-3deg);
-  position: relative;
-  z-index: 1;
-  transition: transform .3s cubic-bezier(.2,.7,.2,1);
+  border-radius: 6px 10px 4px 8px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-2.5deg);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
 }
-.card:nth-child(even) .thumb span { transform: rotate(2deg); }
-.card:hover .thumb span { transform: rotate(0) scale(1.05); }
+.folder:nth-child(even) .paper { transform: rotate(2deg); left: 20%; }
+.folder:hover .paper { transform: translateY(-12px) rotate(-4deg); }
+.folder:nth-child(even):hover .paper { transform: translateY(-12px) rotate(3.5deg); }
 
-.t1 { background-color: var(--t1); }
-.t2 { background-color: var(--t2); }
-.t3 { background-color: var(--t3); }
-.t4 { background-color: var(--t4); }
-.t5 { background-color: var(--t5); }
-.t6 { background-color: var(--t6); }
+.paper span {
+  font-family: var(--hand);
+  font-size: clamp(34px, 5vw, 48px);
+  line-height: 1;
+  margin-top: -40px; /* keep the word in the visible top part */
+}
+.paper img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.meta h3 {
+/* the front of the folder */
+.folder-body {
+  position: relative;
+  z-index: 2;
+  min-height: 210px;
+  padding: 30px 28px 26px;
+  background: var(--fc);
+  border: 2.5px solid var(--ink);
+  border-radius: 0 14px 10px 12px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+/* the tab on top, which also holds the small label */
+.folder-tab {
+  position: absolute;
+  top: -33px;
+  left: -2.5px;
+  height: 36px;
+  width: 60%;
+  padding: 7px 16px 0;
+  background: var(--fc);
+  border: 2.5px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 10px 22px 0 0;
+  font-family: var(--hand);
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--ink);
+  opacity: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder h3 {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 20px;
+  font-size: 22px;
   letter-spacing: -0.01em;
-  margin: 0 0 4px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  padding-right: 40px;
 }
-.meta p { margin: 0 0 8px; max-width: 48ch; }
-.tag {
-  font-family: var(--hand);
-  font-size: 17px;
-  color: var(--muted);
+.folder p { margin: 0; max-width: 46ch; font-size: 15px; padding-right: 24px; }
+
+/* little desk objects */
+.prop {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  z-index: 3;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
 }
+.prop path, .prop circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.prop .pin-head { fill: var(--accent); }
+.prop-br { right: -14px; bottom: -22px; transform: rotate(-8deg); }
+.prop-tr { right: -16px; top: -30px; transform: rotate(12deg); }
+.folder:hover .prop-br { transform: rotate(4deg) scale(1.08); }
+.folder:hover .prop-tr { transform: rotate(-2deg) scale(1.08); }
 
 /* ---------- experience ---------- */
 .rows { list-style: none; margin: 0; padding: 0; }
@@ -284,7 +335,10 @@ section { padding: 48px 24px; }
   section { padding: 40px 16px; }
   .hero { padding-top: 120px; padding-bottom: 48px; }
   .plane { top: 24px; right: 12px; width: 130px; }
-  .grid { grid-template-columns: 1fr; gap: 36px; }
+  .grid { grid-template-columns: 1fr; gap: 56px; }
+  .folder-body { padding: 26px 20px 22px; }
+  .prop-br { right: -6px; }
+  .prop-tr { right: -6px; }
   .rows li { grid-template-columns: 1fr auto; gap: 2px 12px; }
   .rows .org { grid-column: 1; grid-row: 2; font-size: 14px; }
   .rows .when { grid-column: 2; grid-row: 1; font-size: 14px; }
