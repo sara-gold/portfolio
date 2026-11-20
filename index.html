@@ -7,11 +7,13 @@
   <meta name="description" content="Sara Gold — Human-Technology Interaction at USC Iovine and Young Academy. Building technology that helps people learn, connect, and belong." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=DM+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="wrap hero">
+    <p class="note note-hero">hi, i'm</p>
     <h1>Sara <em>Gold</em></h1>
     <p class="tagline">Building technology that helps people learn, connect, and belong.</p>
     <p class="now">
@@ -28,17 +30,24 @@
 
   <main>
     <section id="work" class="wrap">
-      <h2 class="label">Selected <em>Work</em></h2>
+      <h2 class="label"><span class="num">01</span>Selected <em>Work</em></h2>
+      <p class="note note-work">a few things i've been up to &darr;</p>
 
       <!--
-        Each project is a file folder. To use a real image instead of the
-        title sheet, replace the <span> inside .paper with:
-        <img src="images/your-image.jpg" alt="short description" />
+        Each project is a file folder holding up to three sheets, which fan out
+        behind the front of the folder. The last sheet in .papers sits in front.
+        To show an image, put it inside a sheet, for example:
+          <div class="paper"><img src="images/pennypay-1.jpg" alt="PennyPay dashboard" /></div>
+        Folders also work with one or two sheets: just delete the extra ones.
       -->
       <div class="grid">
 
         <article class="folder f1">
-          <div class="paper" aria-hidden="true"><span>PennyPay</span></div>
+          <div class="papers">
+            <div class="paper"></div>
+            <div class="paper"></div>
+            <div class="paper"><span aria-hidden="true">PennyPay</span></div>
+          </div>
           <div class="folder-body">
             <span class="folder-tab">Web Development · 2026</span>
             <h3>PennyPay</h3>
@@ -51,7 +60,11 @@
         </article>
 
         <article class="folder f2">
-          <div class="paper" aria-hidden="true"><span>NetFlow</span></div>
+          <div class="papers">
+            <div class="paper"></div>
+            <div class="paper"></div>
+            <div class="paper"><span aria-hidden="true">NetFlow</span></div>
+          </div>
           <div class="folder-body">
             <span class="folder-tab">Research · 2025–2026</span>
             <h3>Anomaly Detection Research</h3>
@@ -64,7 +77,11 @@
         </article>
 
         <article class="folder f3">
-          <div class="paper" aria-hidden="true"><span>Crack the Code</span></div>
+          <div class="papers">
+            <div class="paper"></div>
+            <div class="paper"></div>
+            <div class="paper"><span aria-hidden="true">Crack the Code</span></div>
+          </div>
           <div class="folder-body">
             <span class="folder-tab">Leadership · 2023–Present</span>
             <h3>Crack the Code Hackathons</h3>
@@ -76,7 +93,11 @@
         </article>
 
         <article class="folder f4">
-          <div class="paper" aria-hidden="true"><span>Finance Challenge</span></div>
+          <div class="papers">
+            <div class="paper"></div>
+            <div class="paper"></div>
+            <div class="paper"><span aria-hidden="true">Finance Challenge</span></div>
+          </div>
           <div class="folder-body">
             <span class="folder-tab">Program Design · 2026</span>
             <h3>Personal Finance Challenge Cases</h3>
@@ -89,7 +110,11 @@
         </article>
 
         <article class="folder f5">
-          <div class="paper" aria-hidden="true"><span>FIRST Robotics</span></div>
+          <div class="papers">
+            <div class="paper"></div>
+            <div class="paper"></div>
+            <div class="paper"><span aria-hidden="true">FIRST Robotics</span></div>
+          </div>
           <div class="folder-body">
             <span class="folder-tab">Outreach · 2022–2026</span>
             <h3>Troy FIRST Robotics</h3>
@@ -101,7 +126,11 @@
         </article>
 
         <article class="folder f6">
-          <div class="paper" aria-hidden="true"><span>Observing the Future</span></div>
+          <div class="papers">
+            <div class="paper"></div>
+            <div class="paper"></div>
+            <div class="paper"><span aria-hidden="true">Observing the Future</span></div>
+          </div>
           <div class="folder-body">
             <span class="folder-tab">Web &amp; Publicity · 2023–2025</span>
             <h3>Observing the Future</h3>
@@ -117,7 +146,7 @@
     </section>
 
     <section id="experience" class="wrap">
-      <h2 class="label"><em>Experience</em></h2>
+      <h2 class="label"><span class="num">02</span><em>Experience</em></h2>
       <ul class="rows">
         <li><span class="role">Web Development Intern</span><span class="org">PennyPay</span><span class="when">2026 – Present</span></li>
         <li><span class="role">Program Intern</span><span class="org">California Council on Economic Education</span><span class="when">2026 – Present</span></li>
@@ -131,7 +160,7 @@
     </section>
 
     <section id="about" class="wrap about">
-      <h2 class="label">About <em>Me</em></h2>
+      <h2 class="label"><span class="num">03</span>About <em>Me</em></h2>
       <div class="about-body">
         <p>
           I am a Human-Technology Interaction student at USC's Iovine and Young Academy, where I received
@@ -151,7 +180,7 @@
   </main>
 
   <footer id="contact" class="wrap footer">
-    <h2 class="label">Get in <em>Touch</em></h2>
+    <h2 class="label"><span class="num">04</span>Get in <em>Touch</em></h2>
     <nav class="links">
       <!-- TODO: replace the placeholder email and LinkedIn URL with your own -->
       <a href="mailto:you@example.com">Email</a>

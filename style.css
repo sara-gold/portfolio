@@ -12,8 +12,11 @@
   --f-sky: #c3d6ea;
   --paper: #fffdf9;
 
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  /* type: expressive variable serif + soft grotesk + typewriter-ish mono + a hand for notes */
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --sans: "General Sans", "DM Sans", system-ui, -apple-system, sans-serif;
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --hand: "Reenie Beanie", "Bradley Hand", cursive;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -61,15 +64,35 @@ em { font-style: italic; }
 
 h1 {
   font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(64px, 11vw, 112px);
-  line-height: .95;
-  letter-spacing: -0.02em;
-  margin: 0 0 28px;
+  font-weight: 340;
+  font-size: clamp(76px, 14vw, 156px);
+  line-height: .9;
+  letter-spacing: -0.035em;
+  font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 0;
+  margin: 0 0 32px;
 }
+h1 em {
+  font-weight: 400;
+  color: var(--accent);
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+}
+
+/* handwritten margin notes */
+.note {
+  font-family: var(--hand);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--accent);
+  margin: 0;
+}
+.note-hero { transform: rotate(-4deg); margin: 0 0 4px 6px; display: inline-block; }
+.note-work { transform: rotate(-2deg); margin: -22px 0 28px 4px; display: inline-block; }
 
 .tagline {
   font-family: var(--serif);
+  font-weight: 350;
+  font-style: italic;
+  font-variation-settings: "opsz" 36, "SOFT" 50;
   font-size: clamp(22px, 3vw, 30px);
   line-height: 1.25;
   max-width: 24ch;
@@ -86,9 +109,10 @@ h1 {
 .links { display: flex; flex-wrap: wrap; gap: 10px 28px; }
 
 .links a {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: .08em;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: .06em;
   text-transform: uppercase;
   text-decoration: none;
   padding-bottom: 3px;
@@ -102,11 +126,21 @@ section { padding: 56px 24px; }
 
 .label {
   font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(36px, 5vw, 48px);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-weight: 350;
+  font-size: clamp(40px, 6vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
   margin: 0 0 36px;
+}
+.label em { font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; }
+.label .num {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--muted);
+  vertical-align: super;
+  margin-right: 12px;
 }
 
 /* ---------- work grid: file folders ---------- */
@@ -119,7 +153,7 @@ section { padding: 56px 24px; }
 .folder {
   --fc: var(--f-manila);
   position: relative;
-  padding-top: 132px; /* room for the sheet peeking out */
+  padding-top: 150px; /* room for the sheets peeking out */
 }
 .f2 { --fc: var(--f-kraft); }
 .f3 { --fc: var(--f-blue); }
@@ -127,35 +161,69 @@ section { padding: 56px 24px; }
 .f5 { --fc: var(--f-kraft); }
 .f6 { --fc: var(--f-manila); }
 
-/* the sheet tucked inside the folder */
-.paper {
+/* the sheets tucked inside the folder (1 to 3; the last one sits in front) */
+.papers {
   position: absolute;
   top: 0;
-  left: 14%;
-  width: 64%;
-  height: 190px;
+  left: 6%;
+  right: 6%;
+  height: 210px;
   z-index: 1;
+}
+
+.paper {
+  /* each sheet's resting position; hover multiplies the spread */
+  --x: 0px;
+  --y: 0px;
+  --r: 0deg;
+  --spread: 1;
+  position: absolute;
+  top: 0;
+  left: 24%;
+  width: 52%;
+  height: 100%;
   display: grid;
   place-items: center;
   overflow: hidden;
   background: var(--paper);
   border-radius: 6px;
   box-shadow: 0 1px 2px rgba(46, 36, 30, .08), 0 6px 18px rgba(46, 36, 30, .08);
-  transform: rotate(-1.5deg);
-  transition: transform .4s cubic-bezier(.2,.7,.2,1);
+  transform:
+    translate(calc(var(--x) * var(--spread)), calc(var(--y) * var(--spread)))
+    rotate(calc(var(--r) * var(--spread)));
+  transition: transform .45s cubic-bezier(.2,.7,.2,1);
 }
-.folder:nth-child(even) .paper { transform: rotate(1.25deg); left: 20%; }
-.folder:hover .paper { transform: translateY(-10px) rotate(-1.5deg); }
-.folder:nth-child(even):hover .paper { transform: translateY(-10px) rotate(1.25deg); }
+/* sheets behind the front one are a touch darker so the stack reads clearly */
+.paper:not(:last-child) { background: color-mix(in srgb, var(--paper) 92%, var(--fc)); }
+
+/* one sheet: centered */
+.paper:only-child { --r: -1.5deg; }
+
+/* two sheets: one tilted left, one tilted right */
+.paper:first-child:nth-last-child(2) { --x: -22%; --y: 14px; --r: -5deg; }
+.paper:last-child:nth-child(2)       { --x: 18%;  --y: 0px;  --r: 3deg; }
+
+/* three sheets: fanned left, right, front-center */
+.paper:first-child:nth-last-child(3)  { --x: -36%; --y: 22px; --r: -7deg; }
+.paper:nth-child(2):nth-last-child(2) { --x: 34%;  --y: 14px; --r: 6deg; }
+.paper:last-child:nth-child(3)        { --x: 0px;  --y: 0px;  --r: -1deg; }
+
+/* alternate folders lean the other way */
+.folder:nth-child(even) .paper:last-child { --r: 1.5deg; }
+
+.folder:hover .paper { --spread: 1.35; }
+.folder:hover .paper:last-child { --y: -12px; --spread: 1; }
 
 .paper span {
   font-family: var(--serif);
   font-style: italic;
+  font-weight: 350;
+  font-variation-settings: "opsz" 72, "SOFT" 100, "WONK" 1;
   font-size: clamp(26px, 3.6vw, 36px);
   line-height: 1.1;
   text-align: center;
   padding: 0 16px;
-  margin-top: -44px; /* keep the title in the visible top part */
+  margin-top: -50px; /* keep the title in the visible top part */
 }
 .paper img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -180,9 +248,10 @@ section { padding: 56px 24px; }
   padding: 10px 16px 0;
   background: var(--fc);
   border-radius: 10px 18px 0 0;
+  font-family: var(--mono);
   font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: .1em;
+  font-weight: 400;
+  letter-spacing: .06em;
   text-transform: uppercase;
   line-height: 1.2;
   color: var(--ink);
@@ -195,6 +264,8 @@ section { padding: 56px 24px; }
 .folder h3 {
   font-family: var(--serif);
   font-weight: 400;
+  font-variation-settings: "opsz" 48, "SOFT" 50;
+  letter-spacing: -0.015em;
   font-size: 28px;
   line-height: 1.15;
   margin: 0 0 10px;
@@ -235,7 +306,7 @@ section { padding: 56px 24px; }
 }
 .role { font-weight: 500; }
 .org { color: var(--muted); }
-.when { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.when { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; padding-top: 2px; }
 
 /* ---------- about ---------- */
 .about-body { max-width: 64ch; }
@@ -243,9 +314,10 @@ section { padding: 56px 24px; }
 .facts { margin: 32px 0 0; display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 24px; }
 .facts div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; font-size: 15px; }
 .facts dt {
+  font-family: var(--mono);
   font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: .1em;
+  font-weight: 400;
+  letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--muted);
   padding-top: 3px;
@@ -254,7 +326,7 @@ section { padding: 56px 24px; }
 
 /* ---------- footer ---------- */
 .footer { padding-top: 56px; padding-bottom: 72px; }
-.fine { color: var(--muted); font-size: 13px; margin: 48px 0 0; }
+.fine { font-family: var(--mono); color: var(--muted); font-size: 12px; margin: 48px 0 0; }
 
 /* ---------- mobile ---------- */
 @media (max-width: 720px) {
@@ -264,6 +336,11 @@ section { padding: 56px 24px; }
   .grid { grid-template-columns: 1fr; gap: 56px; }
   .folder-body { padding: 30px 22px 24px; }
   .folder-tab { width: 72%; }
+  .folder { padding-top: 140px; }
+  .papers { left: 8%; right: 8%; height: 190px; }
+  .paper { left: 20%; width: 60%; }
+  .paper:first-child:nth-last-child(3)  { --x: -30%; }
+  .paper:nth-child(2):nth-last-child(2) { --x: 28%; }
   .prop-br { right: -4px; }
   .prop-tr { right: -4px; }
   .rows li { grid-template-columns: 1fr auto; gap: 2px 12px; }
