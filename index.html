@@ -13,9 +13,10 @@
 </head>
 <body>
   <header class="wrap hero">
-    <p class="note note-hero">hi, i'm</p>
-    <h1>Sara <em>Gold</em></h1>
-    <p class="tagline">Building technology that helps people learn, connect, and belong.</p>
+    <div class="hero-main">
+      <p class="note note-hero">hi, i'm</p>
+      <h1 class="name" aria-label="Sara Gold">Sara <em>Gold</em></h1>
+      <p class="tagline">Building technology that helps people learn, connect, and belong.</p>
     <p class="now">
       Human-Technology Interaction at USC Iovine and Young Academy.
       Web Development Intern at PennyPay and Program Intern at the California Council on Economic Education.
@@ -26,7 +27,37 @@
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
+    </div>
+
+    <aside class="id-card" aria-label="Quick facts">
+      <svg class="prop clip-card" viewBox="0 0 60 60" aria-hidden="true">
+        <path d="M24 54 V18 C 24 8, 40 8, 40 18 V46 C 40 52, 30 52, 30 46 V22" />
+      </svg>
+      <div class="id-head">
+        <span>Personnel File</span>
+        <span>No. 001</span>
+      </div>
+      <dl>
+        <div><dt>Name</dt><dd>Sara Gold</dd></div>
+        <div><dt>Program</dt><dd>B.S. Human-Technology Interaction</dd></div>
+        <div><dt>School</dt><dd>USC Iovine and Young Academy</dd></div>
+        <div><dt>Class of</dt><dd>2030</dd></div>
+        <div><dt>Based in</dt><dd>Los Angeles, CA</dd></div>
+        <div><dt>Speaks</dt><dd>English, 中文</dd></div>
+      </dl>
+      <div class="id-foot">
+        <span class="stamp">Open to<br />Internships</span>
+        <span class="barcode" aria-hidden="true"></span>
+      </div>
+    </aside>
   </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>PennyPay</span><i>✺</i><span>USC Iovine &amp; Young</span><i>✺</i><span>California Council on Economic Education</span><i>✺</i><span>Crack the Code</span><i>✺</i><span>Concordia University</span><i>✺</i><span>Troy FIRST Robotics</span><i>✺</i><span>Observing the Future</span><i>✺</i><span>Fo Guang Hsi Lai School</span><i>✺</i>
+      <span>PennyPay</span><i>✺</i><span>USC Iovine &amp; Young</span><i>✺</i><span>California Council on Economic Education</span><i>✺</i><span>Crack the Code</span><i>✺</i><span>Concordia University</span><i>✺</i><span>Troy FIRST Robotics</span><i>✺</i><span>Observing the Future</span><i>✺</i><span>Fo Guang Hsi Lai School</span><i>✺</i>
+    </div>
+  </div>
 
   <main>
     <section id="work" class="wrap">
@@ -189,5 +220,6 @@
     </nav>
     <p class="fine">© 2026 Sara Gold</p>
   </footer>
+  <script src="script.js"></script>
 </body>
 </html>
