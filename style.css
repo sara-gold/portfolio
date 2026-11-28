@@ -960,3 +960,9 @@ symbol .bloom-jac { fill: #c9b6e4; stroke: var(--accent); stroke-width: .9; vect
 symbol .bloom-jac-in { fill: #a990d2; stroke: var(--accent); stroke-width: .9; vector-effect: non-scaling-stroke; }
 .press a { text-decoration: none; border-bottom: 1px solid var(--line); }
 .press a:hover { border-color: var(--accent); }
+
+/* AI@USC: handwritten "that's me!" over the fireside photo */
+.me-wrap { position: relative; }
+.me-note { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.me-note text { font-family: var(--hand); font-size: 150px; fill: #fffcf0; }
+.me-note path { fill: none; stroke: #fffcf0; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
