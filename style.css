@@ -354,6 +354,9 @@ section.wrap { padding-top: 96px; padding-bottom: 24px; }
   --soft: 30;
   display: inline-block;
   white-space: pre;
+  /* headroom so the curled tops of bold italic letters (l, d) are never clipped */
+  padding-block: .2em;
+  margin-block: -.2em;
   font-weight: var(--w);
   font-variation-settings: "opsz" 144, "SOFT" var(--soft), "WONK" 0;
   transition: font-weight .35s ease, font-variation-settings .35s ease;
@@ -363,7 +366,7 @@ section.wrap { padding-top: 96px; padding-bottom: 24px; }
   --soft: 100;
   font-variation-settings: "opsz" 144, "SOFT" var(--soft), "WONK" 1;
 }
-.name.is-split .ch { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.name.is-split .ch { animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards; } /* backwards: no leftover transform once it ends */
 @keyframes rise {
   from { opacity: 0; transform: translateY(.35em) rotate(4deg); }
   to   { opacity: 1; transform: none; }
