@@ -12,6 +12,43 @@
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body class="case" style="--fc: var(--f-manila);">
+  <!-- hand-drawn botanical branches, reused across the page with <use> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="branch" viewBox="0 0 300 120">
+      <path class="stem" d="M4 104 C 70 94, 140 64, 296 18" />
+      <path class="stem" d="M150 60 C 160 70, 176 76, 192 76" />
+      <path class="stem" d="M90 80 C 96 66, 108 58, 120 54" />
+      <path class="leaf" transform="translate(38 93) rotate(-80) scale(0.9)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(52 90) rotate(30) scale(0.85)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(78 83) rotate(-78) scale(1)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(98 77) rotate(32) scale(0.95)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(122 68) rotate(-72) scale(1.05)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(146 61) rotate(36) scale(1)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(170 52) rotate(-68) scale(1)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(196 44) rotate(38) scale(0.95)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(220 37) rotate(-62) scale(0.9)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(244 31) rotate(40) scale(0.85)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(266 26) rotate(-55) scale(0.75)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(286 21) rotate(20) scale(0.6)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(176 74) rotate(8) scale(0.7)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(188 77) rotate(-20) scale(0.55)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(108 58) rotate(-40) scale(0.65)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <circle class="berry" cx="194" cy="76" r="3.2" />
+      <circle class="berry" cx="122" cy="53" r="2.6" />
+      <circle class="berry" cx="296" cy="18" r="2.4" />
+    </symbol>
+    <symbol id="sprig" viewBox="0 0 120 70">
+      <path class="stem" d="M4 64 C 40 56, 74 38, 116 18" />
+      <path class="leaf" transform="translate(22 58) rotate(-80) scale(0.7)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(34 52) rotate(28) scale(0.7)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(52 44) rotate(-70) scale(0.8)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(66 38) rotate(34) scale(0.75)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(84 30) rotate(-60) scale(0.7)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(98 25) rotate(30) scale(0.6)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <circle class="berry" cx="116" cy="18" r="2.6" />
+      <circle class="berry" cx="108" cy="26" r="2" />
+    </symbol>
+  </svg>
   <!--
     Case study page. Text marked "To fill in" is a prompt for you: replace it
     with your own words. Each image slot is a <div class="shot-slot">; swap it for
@@ -23,6 +60,7 @@
   </nav>
 
   <header class="wrap case-hero">
+    <svg class="branch branch-hero" aria-hidden="true" focusable="false"><use href="#branch" /></svg>
     <p class="case-kicker"><span class="num">01</span>Web Development</p>
     <h1 class="case-title">PennyPay</h1>
     <p class="case-summary">Getting a Series-A fintech platform ready for acquisition conversations, one two-week sprint at a time.</p>
@@ -103,6 +141,7 @@
   </main>
 
   <footer class="wrap case-end">
+    <svg class="branch sprig-end" aria-hidden="true" focusable="false"><use href="#sprig" /></svg>
     <a class="back-home" href="../index.html#work">&larr; Back to home</a>
     <p class="fine">© 2026 Sara Gold</p>
   </footer>

@@ -1,17 +1,18 @@
 :root {
   color-scheme: light; /* always the light cream look, even in dark mode */
-  --bg: #f8f5ee;
-  --ink: #2e241e;      /* deep espresso */
-  --muted: #7f746a;
-  --line: #e2dbcd;
-  --accent: #7a4e34;   /* warm brown for links and objects */
+  /* nature palette: linen white, forest ink, moss, and soft botanical tints */
+  --bg: #fafaf5;       /* linen */
+  --ink: #2f3a2f;      /* deep forest */
+  --muted: #7a8475;    /* lichen */
+  --line: #e2e6da;     /* dried grass */
+  --accent: #54734f;   /* moss, for links and small objects */
 
-  /* file-folder colors: linen, kraft, dusty blue, pale blue */
-  --f-manila: #ebe3d6;
-  --f-kraft: #d8c3a2;
-  --f-blue: #a9c3dc;
-  --f-sky: #c3d6ea;
-  --paper: #fffdf9;
+  /* folder colors: sage mist, petal blush, morning dew, chamomile */
+  --f-manila: #eaefe2;
+  --f-kraft: #f5e4e1;
+  --f-blue: #dde8ea;
+  --f-sky: #f3eed8;
+  --paper: #fffffc;
 
   /* type: expressive variable serif + soft grotesk + typewriter-ish mono + a hand for notes */
   --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
@@ -33,7 +34,7 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip, not hidden, so the sticky work wheel still works */
 }
 
 .wrap {
@@ -47,7 +48,7 @@ a { color: inherit; }
 em { font-style: italic; }
 
 /* ---------- hero ---------- */
-.hero { padding-top: 128px; padding-bottom: 80px; }
+.hero { padding-top: 128px; padding-bottom: 24px; }
 
 h1 {
   font-family: var(--serif);
@@ -175,7 +176,7 @@ section.wrap { padding-top: 96px; padding-bottom: 24px; }
   overflow: hidden;
   background: var(--paper);
   border-radius: 6px;
-  box-shadow: 0 1px 2px rgba(46, 36, 30, .08), 0 6px 18px rgba(46, 36, 30, .08);
+  box-shadow: 0 1px 2px rgba(47, 58, 47, .08), 0 6px 18px rgba(47, 58, 47, .08);
   transform:
     translate(calc(var(--x) * var(--spread)), calc(var(--y) * var(--spread)))
     rotate(calc(var(--r) * var(--spread)));
@@ -223,7 +224,7 @@ section.wrap { padding-top: 96px; padding-bottom: 24px; }
   padding: 34px 30px 28px;
   background: var(--fc);
   border-radius: 0 12px 12px 12px;
-  box-shadow: 0 1px 2px rgba(46, 36, 30, .06);
+  box-shadow: 0 1px 2px rgba(47, 58, 47, .06);
 }
 
 /* the tab on top, which also holds the small label */
@@ -322,7 +323,7 @@ section.wrap { padding-top: 96px; padding-bottom: 24px; }
 @media (max-width: 720px) {
   .wrap { padding: 0 16px; }
   section.wrap { padding-top: 72px; padding-bottom: 16px; }
-  .hero { padding-top: 88px; padding-bottom: 52px; }
+  .hero { padding-top: 88px; padding-bottom: 16px; }
   .grid { grid-template-columns: 1fr; gap: 56px; }
   .folder-body { padding: 30px 22px 24px; }
   .folder-tab { width: 72%; }
@@ -617,4 +618,313 @@ section.case-section { padding-left: 0; padding-right: 0; }
   .shot-pair { grid-template-columns: 1fr; padding-top: 44px; }
   .shot-hero .shot-slot, .shot-hero img { aspect-ratio: 4 / 3; }
   .case-end { padding-top: 80px; }
+}
+
+/* =========================================================
+   Botanical branches
+   ========================================================= */
+:root { --leaf: #dfe8d3; --berry: #e9b9b1; }
+.branch { display: block; overflow: visible; pointer-events: none; }
+symbol { overflow: visible; } /* let leaf tips spill past the drawing's edge instead of being cut off */
+symbol .stem { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+symbol .leaf { fill: var(--leaf); stroke: var(--accent); stroke-width: 1.1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+symbol .berry { fill: var(--berry); stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+.hero, .case-hero { position: relative; }
+.branch-hero {
+  position: absolute;
+  top: 64px;
+  right: 0;
+  width: min(460px, 46vw);
+  aspect-ratio: 300 / 120;
+  transform: rotate(-8deg) scaleX(-1);
+  transform-origin: 50% 50%;
+  animation: sway 9s ease-in-out infinite;
+}
+.sprig-label {
+  display: inline-block;
+  width: 72px;
+  height: 42px;
+  margin-left: 10px;
+  vertical-align: middle;
+  transform: rotate(-6deg);
+}
+.sprig-end { width: 90px; height: 52px; margin-bottom: 14px; }
+@keyframes sway {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: 1.6deg; }
+}
+
+/* =========================================================
+   Work: vertical spinning wheel (script.js adds .is-3d)
+   Without JavaScript or with reduced motion, it stays a grid.
+   ========================================================= */
+.wheel-ui, .branch-frame { display: none; }
+
+.carousel.is-3d {
+  height: calc(100vh + (var(--n, 6) - 1) * 62vh);
+  /* the pinned stage centers the card in the screen; pull it up so the
+     first card sits just under the heading instead of half a screen below */
+  margin-top: min(0px, calc(var(--card-h, 340px) / 2 + 48px - 50vh));
+  margin-bottom: min(0px, calc(var(--card-h, 340px) / 2 - 40px - 50vh));
+}
+#work.wrap { padding-top: 64px; }
+.is-3d .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  perspective: 1500px;
+  perspective-origin: 50% 50%;
+}
+.is-3d .drum.grid {
+  display: block;
+  position: relative;
+  width: min(700px, 78vw);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.is-3d .drum .specimen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  backface-visibility: hidden;
+}
+.is-3d .drum .specimen:not(.is-active) { cursor: pointer; }
+
+.is-3d .wheel-ui {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 5;
+}
+.wheel-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.wheel-btn:hover, .wheel-btn:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+.wheel-count { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+.wheel-count b { font-weight: 500; color: var(--accent); }
+
+/* branches framing the wheel like a wreath */
+.is-3d .branch-frame {
+  display: block;
+  position: absolute;
+  top: 50%;
+  width: min(380px, 34vw);
+  aspect-ratio: 300 / 120;
+  opacity: .95;
+}
+.is-3d .branch-frame-l { left: calc(50% - min(350px, 39vw) - min(250px, 20vw)); transform: translateY(-50%) rotate(-62deg); }
+.is-3d .branch-frame-r { right: calc(50% - min(350px, 39vw) - min(250px, 20vw)); transform: translateY(-50%) rotate(118deg) scaleY(-1); }
+
+@media (max-width: 720px) {
+  .branch-hero { top: 20px; right: -24px; width: 62vw; opacity: .85; }
+  .sprig-label { width: 54px; height: 32px; }
+  .carousel.is-3d { height: calc(100vh + (var(--n, 6) - 1) * 70vh); }
+  .is-3d .drum.grid { width: 88vw; }
+  .is-3d .wheel-ui { flex-direction: row; top: auto; bottom: 20px; right: 50%; transform: translateX(50%); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 8px; gap: 14px; }
+  .is-3d .wheel-ui .wheel-btn { width: 34px; height: 34px; }
+  .is-3d .branch-frame { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .branch-hero { animation: none; }
+}
+
+/* =========================================================
+   Work cards: pressed specimens, like a herbarium sheet
+   ========================================================= */
+.specimen { --pc: var(--f-manila); }
+.s2 { --pc: var(--f-kraft); }
+.s3 { --pc: var(--f-blue); }
+.s4 { --pc: var(--f-sky); }
+.s5 { --pc: var(--f-kraft); }
+.s6 { --pc: var(--f-manila); }
+
+.specimen-link {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 26px;
+  padding: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(47, 58, 47, .05), 0 10px 28px -12px rgba(47, 58, 47, .18);
+  transition: box-shadow .3s, transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.specimen-link:hover { box-shadow: 0 1px 2px rgba(47, 58, 47, .06), 0 16px 34px -12px rgba(47, 58, 47, .24); }
+.specimen-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.specimen-plate {
+  position: relative;
+  min-height: 220px;
+  border-radius: 10px;
+  background: var(--pc);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.specimen-plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.plate-no {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pressed {
+  width: 78%;
+  aspect-ratio: 120 / 70;
+  transform: rotate(-24deg);
+  transition: transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.s2 .pressed { transform: rotate(32deg) scaleX(-1); }
+.s3 .pressed { transform: rotate(-58deg); }
+.s4 .pressed { transform: rotate(14deg) scaleX(-1); }
+.s5 .pressed { transform: rotate(-38deg) scaleY(-1); }
+.s6 .pressed { transform: rotate(48deg); }
+.specimen-link:hover .pressed { rotate: 4deg; }
+
+.specimen-text { display: flex; flex-direction: column; padding: 10px 8px 6px 0; }
+.specimen-kicker {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.specimen h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 48, "SOFT" 50;
+  margin: 0 0 10px;
+}
+.specimen-desc { margin: 0 0 16px; font-size: 14.5px; }
+
+/* the little herbarium label */
+.specimen-label {
+  margin: auto 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.specimen-label div { padding: 8px 10px; }
+.specimen-label div + div { border-left: 1px solid var(--line); }
+.specimen-label dt {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.specimen-label dd { margin: 2px 0 0; font-size: 12.5px; font-weight: 500; }
+.specimen .cta { align-self: flex-start; }
+.specimen-link:hover .cta span { transform: translateX(4px); }
+
+@media (max-width: 720px) {
+  .specimen-link { grid-template-columns: 1fr; gap: 14px; padding: 12px; }
+  .specimen-plate { min-height: 110px; }
+  .pressed { width: 46%; }
+  .specimen h3 { font-size: 24px; }
+  .specimen-text { padding: 0 4px 4px; }
+}
+
+/* =========================================================
+   The six plants on the work cards, and their hover notes
+   ========================================================= */
+symbol .fruit-longan { fill: #e8d2a6; stroke: var(--accent); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+symbol .fruit-persimmon { fill: #f4b383; stroke: var(--accent); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+symbol .fruit-orange { fill: #f3ae69; stroke: var(--accent); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+symbol .calyx { fill: var(--leaf); stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+symbol .petal-white { fill: #fffdf7; stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+symbol .petal-lotus { fill: #f5d0d5; stroke: var(--accent); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+symbol .petal-chrys { fill: #f6e3ab; stroke: var(--accent); stroke-width: .9; vector-effect: non-scaling-stroke; }
+symbol .petal-chrys-in { fill: #efcf7c; stroke: var(--accent); stroke-width: .9; vector-effect: non-scaling-stroke; }
+symbol .floret { fill: #efc462; stroke: var(--accent); stroke-width: .9; vector-effect: non-scaling-stroke; }
+symbol .pad { fill: var(--leaf); stroke: var(--accent); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+
+.plant { width: 80%; aspect-ratio: 198 / 152; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.specimen-plate:hover .plant { transform: scale(1.04) rotate(-2deg); }
+
+.plant-note {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 10px 12px 11px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 22px -10px rgba(47, 58, 47, .3);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .25s ease, transform .3s cubic-bezier(.2,.7,.2,1);
+  pointer-events: none;
+}
+.plant-note b {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.plant-note i {
+  display: block;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.35;
+  font-variation-settings: "opsz" 24, "SOFT" 60;
+  color: var(--ink);
+}
+.specimen-plate:hover .plant-note,
+.specimen-link:focus-visible .plant-note { opacity: 1; transform: none; }
+
+/* small "hover me" hint in the corner of each plate */
+.plant-hint {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: var(--hand);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--accent);
+  transform: rotate(-4deg);
+  transition: opacity .2s;
+}
+.specimen-plate:hover .plant-hint { opacity: 0; }
+
+/* touch screens can't hover: show just the plant's name instead */
+@media (hover: none) {
+  .plant-hint { display: none; }
+  .plant-note { opacity: 1; transform: none; padding: 5px 9px; left: auto; right: 8px; bottom: 8px; box-shadow: none; }
+  .plant-note i { display: none; }
+  .plant-note b { margin: 0; }
 }
