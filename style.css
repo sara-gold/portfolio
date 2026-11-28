@@ -966,3 +966,18 @@ symbol .bloom-jac-in { fill: #a990d2; stroke: var(--accent); stroke-width: .9; v
 .me-note { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .me-note text { font-family: var(--hand); font-size: 150px; fill: #fffcf0; }
 .me-note path { fill: none; stroke: #fffcf0; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* About: pressed-photo portrait */
+.about-grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.portrait { margin: 8px 0 0; position: relative; transform: rotate(-2deg); }
+.portrait-frame {
+  background: var(--paper); padding: 12px 12px 14px; border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(47, 58, 47, .08), 0 18px 36px -18px rgba(47, 58, 47, .35);
+}
+.portrait-frame img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+.portrait figcaption { font-family: var(--hand); font-size: 26px; color: var(--accent); text-align: center; margin-top: 6px; transform: rotate(1deg); }
+.portrait-sprig { position: absolute; width: 110px; height: 64px; right: -34px; top: -26px; transform: rotate(18deg); }
+@media (max-width: 720px) {
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-width: 260px; }
+}
