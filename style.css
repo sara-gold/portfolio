@@ -935,3 +935,10 @@ symbol .pad { fill: var(--leaf); stroke: var(--accent); stroke-width: 1.1; vecto
 .shot a:hover img { transform: scale(1.015); }
 .then-now { padding-top: 24px; }
 .then-now figcaption b { font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+
+/* Class Cue: featured semester project */
+.specimen.s0 { --pc: var(--f-blue); }
+.featured .specimen-link { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.featured .plate-no { font-weight: 500; }
+.slide img { border-radius: 10px; border: 1px solid var(--line); }
+.case-body > .shot.slide, .case-body > .shot-pair { margin-top: 28px; }

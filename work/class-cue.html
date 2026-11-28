@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Class Cue — Sara Gold</title>
+  <meta name="description" content="Class Cue: an AI study partner that turns a photo of your class vocabulary into listening, speaking, and spelling practice. Semester project pitch." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=DM+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="case" style="--fc: var(--f-blue);">
+  <!-- hand-drawn botanical branches, reused across the page with <use> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="branch" viewBox="0 0 300 120">
+      <path class="stem" d="M4 104 C 70 94, 140 64, 296 18" />
+      <path class="stem" d="M150 60 C 160 70, 176 76, 192 76" />
+      <path class="stem" d="M90 80 C 96 66, 108 58, 120 54" />
+      <path class="leaf" transform="translate(38 93) rotate(-80) scale(0.9)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(52 90) rotate(30) scale(0.85)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(78 83) rotate(-78) scale(1)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(98 77) rotate(32) scale(0.95)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(122 68) rotate(-72) scale(1.05)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(146 61) rotate(36) scale(1)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(170 52) rotate(-68) scale(1)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(196 44) rotate(38) scale(0.95)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(220 37) rotate(-62) scale(0.9)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(244 31) rotate(40) scale(0.85)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(266 26) rotate(-55) scale(0.75)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(286 21) rotate(20) scale(0.6)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(176 74) rotate(8) scale(0.7)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(188 77) rotate(-20) scale(0.55)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(108 58) rotate(-40) scale(0.65)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <circle class="berry" cx="194" cy="76" r="3.2" />
+      <circle class="berry" cx="122" cy="53" r="2.6" />
+      <circle class="berry" cx="296" cy="18" r="2.4" />
+    </symbol>
+    <symbol id="sprig" viewBox="0 0 120 70">
+      <path class="stem" d="M4 64 C 40 56, 74 38, 116 18" />
+      <path class="leaf" transform="translate(22 58) rotate(-80) scale(0.7)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(34 52) rotate(28) scale(0.7)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(52 44) rotate(-70) scale(0.8)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(66 38) rotate(34) scale(0.75)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(84 30) rotate(-60) scale(0.7)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(98 25) rotate(30) scale(0.6)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <circle class="berry" cx="116" cy="18" r="2.6" />
+      <circle class="berry" cx="108" cy="26" r="2" />
+    </symbol>
+  </svg>
+  <!--
+    Semester project page (long scroll). Most content comes from the group's
+    Class Cue pitch deck; the slide images live in images/class-cue/.
+    The "My role" section is a draft: replace it with what you personally did.
+  -->
+  <nav class="wrap case-nav">
+    <a href="../index.html#work">&larr; Sara Gold</a>
+    <span>Semester project</span>
+  </nav>
+
+  <header class="wrap case-hero">
+    <svg class="branch branch-hero" aria-hidden="true" focusable="false"><use href="#branch" /></svg>
+    <p class="case-kicker"><span class="num">&#9733;</span>Semester project · Group pitch</p>
+    <h1 class="case-title">Class <em>Cue</em></h1>
+    <p class="case-summary">Practice what you&rsquo;re actually learning. An AI study partner built from your own class vocabulary.</p>
+    <dl class="case-meta">
+        <div><dt>Project</dt><dd>Startup pitch, presented Nov 3, 2026</dd></div>
+        <div><dt>Team</dt><dd>Christian Kim, Sara Gold, Shin Masada, Jamie Hsu, Sam Willii</dd></div>
+        <div><dt>My role</dt><dd>Team member and co-presenter</dd></div>
+        <div><dt>Format</dt><dd>10-slide investor pitch</dd></div>
+    </dl>
+  </header>
+
+  <div class="wrap">
+      <figure class="shot slide shot-hero">
+        <img src="../images/class-cue/slide-01.jpg" alt="Class Cue title slide: the words Class Cue in black and blue, presented Nov 3, 2026" loading="lazy" />
+        <figcaption>Slide 01 · Title</figcaption>
+      </figure>
+  </div>
+
+  <main class="wrap case-body">
+    <div class="case-stats">
+      <div class="stat"><strong>~$425M</strong><span>yearly market to start (TAM)</span></div>
+      <div class="stat"><strong>$4M</strong><span>ask, for an 18-month runway</span></div>
+      <div class="stat"><strong>9 months</strong><span>to a beta launch</span></div>
+      <div class="stat"><strong>~$36</strong><span>per student per year, Premium</span></div>
+    </div>
+
+    <section class="case-section">
+      <h2><span class="num">01</span>The <em>Problem</em></h2>
+      <div class="case-text">
+        <p>Meet Maya, our core user: a 16-year-old high school junior in Spanish II who studies on her phone. In her words: “I study the night before the quiz, but my language app is teaching me a totally different unit.”</p>
+        <p>She wants to do well on weekly vocab quizzes, keep up with each new unit, and feel confident speaking in class. But apps follow a different unit than her class, flashcards skip listening and speaking, and she has no one to practice conversation with.</p>
+      </div>
+    </section>
+      <figure class="shot slide ">
+        <img src="../images/class-cue/slide-02.jpg" alt="Customer profile slide for Maya, 16, with her goals, frustrations, and how Class Cue helps" loading="lazy" />
+        <figcaption>Slide 02 · Customer profile</figcaption>
+      </figure>
+    <section class="case-section">
+      <h2><span class="num">02</span>Our <em>Answer</em></h2>
+      <div class="case-text">
+        <p>Class Cue is an AI-powered language-learning app that turns uploaded class materials into personalized listening, speaking, comprehension, and vocabulary exercises.</p>
+        <p>It&#x27;s for middle and high school students who need help studying what&#x27;s taught in their language classes. Unlike Duolingo, which follows its own curriculum, Class Cue adapts directly to what each student is learning in school, so practice actually prepares them for class assignments, quizzes, and real conversations.</p>
+      </div>
+    </section>
+      <figure class="shot slide ">
+        <img src="../images/class-cue/slide-03.jpg" alt="Unique value proposition slide comparing Class Cue to apps with their own curriculum" loading="lazy" />
+        <figcaption>Slide 03 · Unique value proposition</figcaption>
+      </figure>
+    <section class="case-section">
+      <h2><span class="num">03</span>How It <em>Works</em></h2>
+      <div class="case-text">
+        <p>Your class. Your words. Your AI study partner. A student snaps a photo of this week&#x27;s vocabulary list, and Class Cue turns it into three kinds of practice:</p>
+        <ul class="case-list"><li>Say it in context: use your class words in AI conversations.</li><li>Get the details right: practice spelling and accents with specific feedback, like catching a missing accent in “estación.”</li><li>Find out what you know: test meaning, spelling, and use, and revisit what you missed.</li></ul>
+      </div>
+    </section>
+      <figure class="shot slide ">
+        <img src="../images/class-cue/slide-04.jpg" alt="Concept slide showing a Spanish vocab list turned into a spelling lesson with accent feedback" loading="lazy" />
+        <figcaption>Slide 04 · Concept</figcaption>
+      </figure>
+    <section class="case-section">
+      <h2><span class="num">04</span>The <em>Market</em></h2>
+      <div class="case-text">
+        <p>We sized a roughly $425M-a-year market to start: about 11.8M K–12 and college language learners in the U.S. Of those, about 9.2M high school and college students are reachable (around $330M a year).</p>
+        <p>Our realistic three-to-five-year capture is about 14,000 paid users and 50 schools, around $0.5–0.6M a year, priced at about $36 per student per year.</p>
+      </div>
+    </section>
+      <figure class="shot slide ">
+        <img src="../images/class-cue/slide-05.jpg" alt="Market size slide with TAM, SAM, and SOM circles" loading="lazy" />
+        <figcaption>Slide 05 · Market size</figcaption>
+      </figure>
+    <section class="case-section">
+      <h2><span class="num">05</span>Where We <em>Fit</em></h2>
+      <div class="case-text">
+        <p>We mapped the field on two axes: how game-like the practice is, and whether it uses a set curriculum or your own class words. Duolingo, Memrise, Babbel, Busuu, Gimkit, Blooket, Quizlet, Knowt, and Anki each cover part of the map. Only Class Cue combines engaging practice with your own class words.</p>
+        <p>Feature by feature, Class Cue is the only option in our comparison that offers all five: uploading class materials, vocabulary exercises, listening comprehension, speaking with class vocabulary, and pronunciation feedback.</p>
+      </div>
+    </section>
+    <div class="shot-pair">
+      <figure class="shot slide ">
+        <img src="../images/class-cue/slide-06.jpg" alt="Competitive landscape chart placing Class Cue apart from other study apps" loading="lazy" />
+        <figcaption>Slide 06 · Competitive landscape</figcaption>
+      </figure>
+      <figure class="shot slide ">
+        <img src="../images/class-cue/slide-07.jpg" alt="Feature comparison table of Class Cue, Duolingo, Quizlet, StudyFetch, and Rosetta Stone" loading="lazy" />
+        <figcaption>Slide 07 · Comparison chart</figcaption>
+      </figure>
+    </div>
+
+    <section class="case-section">
+      <h2><span class="num">06</span>The <em>Vision</em></h2>
+      <div class="case-text">
+        <p>Every student&#x27;s practice should match what they&#x27;re learning in class.</p>
+        <ul class="case-list"><li>Now: middle and high school students practice with their own class vocabulary.</li><li>Next: teachers assign Class Cue practice built from their own materials.</li><li>Later: any course with vocabulary to learn, from AP Bio to history.</li></ul>
+      </div>
+    </section>
+      <figure class="shot slide ">
+        <img src="../images/class-cue/slide-08.jpg" alt="Vision slide: now language classes, next teachers, later every class" loading="lazy" />
+        <figcaption>Slide 08 · Vision</figcaption>
+      </figure>
+    <section class="case-section">
+      <h2><span class="num">07</span>The <em>Strategy</em></h2>
+      <div class="case-text">
+        <p>From beta to schools in three steps. First, months 0–9: build and test the upload-to-practice loop, pilot it in language classes, and launch a beta. Then, months 9–18: open a free tier to students, convert power users to Premium, and spread through shared class lists. Finally, years 3–5: license to teachers and districts, reaching about 14,000 paid users and 50 schools.</p>
+        <p>The model has three tiers: Free for basic practice with your class words, Premium at about $36 a year for unlimited uploads, advanced personalization, and progress tracking, and classroom licenses for schools.</p>
+      </div>
+    </section>
+      <figure class="shot slide ">
+        <img src="../images/class-cue/slide-09.jpg" alt="Strategy slide with three phases and free, premium, and school pricing tiers" loading="lazy" />
+        <figcaption>Slide 09 · Strategy</figcaption>
+      </figure>
+    <section class="case-section">
+      <h2><span class="num">08</span>The <em>Ask</em></h2>
+      <div class="case-text">
+        <p>We asked for $4M over 18 months for a team of seven, with nine months to a beta launch. The plan puts $2.1M toward the team, $1.0M toward product and technology, $500K toward marketing and partnerships, $300K toward operations and legal, and leaves $100K unallocated.</p>
+      </div>
+    </section>
+      <figure class="shot slide ">
+        <img src="../images/class-cue/slide-10.jpg" alt="Use of funds slide showing a $4M ask broken down by category" loading="lazy" />
+        <figcaption>Slide 10 · Use of funds</figcaption>
+      </figure>
+    <section class="case-section">
+      <h2><span class="num">09</span>My <em>Role</em></h2>
+      <div class="case-text">
+        <!-- Draft: replace with what you personally did on Class Cue. -->
+        <p>I was one of five teammates who developed and presented the Class Cue pitch, from shaping the problem around students like Maya to presenting the plan on November 3, 2026.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap case-end">
+    <svg class="branch sprig-end" aria-hidden="true" focusable="false"><use href="#sprig" /></svg>
+    <a class="back-home" href="../index.html#work">&larr; Back to home</a>
+    <p class="fine">© 2026 Sara Gold</p>
+  </footer>
+</body>
+</html>
