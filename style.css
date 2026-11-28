@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light; /* always the light cream look, even in dark mode */
   --bg: #f8f5ee;
   --ink: #2e241e;      /* deep espresso */
   --muted: #7f746a;
@@ -19,20 +20,6 @@
   --hand: "Reenie Beanie", "Bradley Hand", cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #171513;
-    --ink: #efe8dc;
-    --muted: #9b9184;
-    --line: #2f2b26;
-    --accent: #d1a27f;
-    --f-manila: #36312a;
-    --f-kraft: #45392a;
-    --f-blue: #27384a;
-    --f-sky: #2e4053;
-    --paper: #23201c;
-  }
-}
 
 * { box-sizing: border-box; }
 
