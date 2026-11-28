@@ -74,22 +74,24 @@
   </header>
 
   <div class="wrap">
-    <figure class="shot shot-hero">
-        <div class="shot-slot" aria-hidden="true"></div>
-        <figcaption>Hero image: Model pipeline or architecture diagram</figcaption>
-      </figure>
+    <figure class="shot shot-hero natural">
+      <img src="../images/research/poster.jpg" alt="Internship poster from Concordia University Irvine: my tasks, a code sample, attack category counts, our mentor, and model charts" />
+      <figcaption>The internship poster I made with fellow intern Yeowon Yoon at Concordia University, Irvine</figcaption>
+    </figure>
   </div>
 
   <main class="wrap case-body">
     <div class="case-stats">
-      <div class="stat"><strong>NetFlow</strong><span>traffic datasets analyzed</span></div>
+      <div class="stat"><strong>1.55M</strong><span>benign flows in the dataset</span></div>
+      <div class="stat"><strong>10</strong><span>traffic categories, from Exploits to Worms</span></div>
       <div class="stat"><strong>1 year</strong><span>of research</span></div>
     </div>
 
     <section class="case-section">
       <h2><span class="num">01</span>Overview</h2>
       <div class="case-text">
-        <p>Network traffic is too large to monitor by hand, so automated anomaly detection matters. This research trained and evaluated deep neural networks on NetFlow traffic datasets, and looked critically at where the models&#x27; classifications could be biased or vulnerable.</p>
+        <p>Network traffic is too large to monitor by hand, so automated anomaly detection matters. As a cybersecurity research intern at Concordia University, Irvine, I studied which features of NetFlow traffic data point to which types of malware, and built a neural network from what I found.</p>
+        <p>Concordia is known for business-oriented cybersecurity training and partners with the Orange County Business Council on practical strategies against cybercrime. I worked under Professor Tallman, the computer science program director, who brings 15+ years of industry cybersecurity experience.</p>
       </div>
     </section>
 
@@ -97,8 +99,10 @@
       <h2><span class="num">02</span>My <em>Role</em></h2>
       <div class="case-text">
         <ul class="case-list">
-          <li>Trained and evaluated deep neural network models in Python using PyTorch and Pandas.</li>
-          <li>Analyzed NetFlow traffic datasets for automated anomaly detection.</li>
+          <li>Analyzed NetFlow traffic data using Pandas.</li>
+          <li>Researched different machine learning models for detecting malicious traffic.</li>
+          <li>Determined which NetFlow features indicate which types of malware.</li>
+          <li>Wrote a feedforward neural network based on those findings.</li>
           <li>Critiqued model performance and data classification boundaries to reveal potential biases and vulnerabilities.</li>
           <li>Wrote research documentation and technical frameworks adopted by incoming undergraduate cybersecurity cohorts.</li>
         </ul>
@@ -109,21 +113,12 @@
       <h2><span class="num">03</span>Process</h2>
       <div class="case-text">
         <!-- Draft copy written from the resume; edit freely. -->
-        <p>I started by exploring the NetFlow datasets in Pandas to understand what normal traffic looked like, then trained deep neural network models in PyTorch to flag flows that didn&#x27;t fit.</p>
+        <p>I started by exploring the NetFlow data in Pandas. The dataset was heavily skewed: about 1.55 million benign flows against attack categories as small as 153 worm flows. To keep a model from simply learning that everything is benign, I labeled each flow benign or malicious and balanced the two classes by sampling an equal number of each.</p>
+        <p>From there I compared machine learning approaches, worked out which NetFlow features separated different kinds of attacks, and used those findings to write a feedforward neural network.</p>
         <p>Beyond overall accuracy, I looked closely at where the models drew their classification boundaries: which kinds of traffic they confused, and where skewed data could make them miss real threats or flag harmless activity. I documented every step so someone new could repeat it.</p>
       </div>
     </section>
 
-    <div class="shot-pair">
-      <figure class="shot ">
-        <div class="shot-slot" aria-hidden="true"></div>
-        <figcaption>Results chart</figcaption>
-      </figure>
-      <figure class="shot ">
-        <div class="shot-slot" aria-hidden="true"></div>
-        <figcaption>Research poster or documentation</figcaption>
-      </figure>
-    </div>
 
     <section class="case-section">
       <h2><span class="num">04</span><em>Outcome</em></h2>
@@ -136,7 +131,8 @@
     <section class="case-section">
       <h2><span class="num">05</span>What I <em>Learned</em></h2>
       <div class="case-text">
-        <p>Good security research is as much about explaining limits as about building models. Writing for incoming students forced me to make every assumption explicit.</p>
+        <p>Professor Tallman created a very welcoming environment for us to learn about machine learning and experiment with writing models of our own. The internship furthered my interest in neural networks.</p>
+        <p>I also learned that good security research is as much about explaining limits as about building models. Writing for incoming students forced me to make every assumption explicit.</p>
       </div>
     </section>
   </main>
