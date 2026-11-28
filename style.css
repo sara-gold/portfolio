@@ -952,3 +952,11 @@ symbol .pad { fill: var(--leaf); stroke: var(--accent); stroke-width: 1.1; vecto
 .prospectus img { border-radius: 8px; border: 1px solid var(--line); background: var(--paper); }
 .case-text a { color: var(--accent); text-underline-offset: 3px; }
 @media (max-width: 720px) { .page-row { grid-template-columns: 1fr 1fr; } .page-row img:last-child { display: none; } }
+
+/* AI@USC Hackathon card: jacaranda */
+.s7 { --pc: var(--f-sky); }
+.s7 .pressed { transform: rotate(-24deg) scaleX(-1); }
+symbol .bloom-jac { fill: #c9b6e4; stroke: var(--accent); stroke-width: .9; vector-effect: non-scaling-stroke; }
+symbol .bloom-jac-in { fill: #a990d2; stroke: var(--accent); stroke-width: .9; vector-effect: non-scaling-stroke; }
+.press a { text-decoration: none; border-bottom: 1px solid var(--line); }
+.press a:hover { border-color: var(--accent); }

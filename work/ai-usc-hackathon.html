@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI@USC Hackathon — Sara Gold</title>
+  <meta name="description" content="AI@USC: a two-day hackathon where 300+ USC students built AI tools to make campus life better." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=DM+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="case" style="--fc: var(--f-sky);">
+  <!-- hand-drawn botanical branches, reused across the page with <use> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="branch" viewBox="0 0 300 120">
+      <path class="stem" d="M4 104 C 70 94, 140 64, 296 18" />
+      <path class="stem" d="M150 60 C 160 70, 176 76, 192 76" />
+      <path class="stem" d="M90 80 C 96 66, 108 58, 120 54" />
+      <path class="leaf" transform="translate(38 93) rotate(-80) scale(0.9)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(52 90) rotate(30) scale(0.85)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(78 83) rotate(-78) scale(1)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(98 77) rotate(32) scale(0.95)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(122 68) rotate(-72) scale(1.05)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(146 61) rotate(36) scale(1)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(170 52) rotate(-68) scale(1)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(196 44) rotate(38) scale(0.95)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(220 37) rotate(-62) scale(0.9)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(244 31) rotate(40) scale(0.85)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(266 26) rotate(-55) scale(0.75)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(286 21) rotate(20) scale(0.6)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(176 74) rotate(8) scale(0.7)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(188 77) rotate(-20) scale(0.55)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(108 58) rotate(-40) scale(0.65)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <circle class="berry" cx="194" cy="76" r="3.2" />
+      <circle class="berry" cx="122" cy="53" r="2.6" />
+      <circle class="berry" cx="296" cy="18" r="2.4" />
+    </symbol>
+    <symbol id="sprig" viewBox="0 0 120 70">
+      <path class="stem" d="M4 64 C 40 56, 74 38, 116 18" />
+      <path class="leaf" transform="translate(22 58) rotate(-80) scale(0.7)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(34 52) rotate(28) scale(0.7)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(52 44) rotate(-70) scale(0.8)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(66 38) rotate(34) scale(0.75)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(84 30) rotate(-60) scale(0.7)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <path class="leaf" transform="translate(98 25) rotate(30) scale(0.6)" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z M2 0 L 26 0" />
+      <circle class="berry" cx="116" cy="18" r="2.6" />
+      <circle class="berry" cx="108" cy="26" r="2" />
+    </symbol>
+  </svg>
+  <!--
+    Case study page. Event facts come from USC News, the Daily Trojan, and
+    Annenberg Media coverage (linked in "In the Press"). The My Role and
+    What I Learned text is a draft: replace it with what you personally did.
+  -->
+  <nav class="wrap case-nav">
+    <a href="../index.html#work">&larr; Sara Gold</a>
+    <span>Case 01 / 08</span>
+  </nav>
+
+  <header class="wrap case-hero">
+    <svg class="branch branch-hero" aria-hidden="true" focusable="false"><use href="#branch" /></svg>
+    <p class="case-kicker"><span class="num">01</span>Leadership</p>
+    <h1 class="case-title">AI@USC <em>Hackathon</em></h1>
+    <p class="case-summary">For Trojans, by Trojans. A weekend where hundreds of students built AI tools to make life at USC better, with a real path to campus adoption.</p>
+    <dl class="case-meta">
+        <div><dt>Role</dt><dd>Lead Organizer</dd></div>
+        <div><dt>Hosts</dt><dd>HackSC &times; USC AI Strategy Committee</dd></div>
+        <div><dt>Dates</dt><dd>November 14–15, 2026</dd></div>
+        <div><dt>Location</dt><dd>Ginsburg Hall, USC</dd></div>
+        <div><dt>Support</dt><dd>USG, GSG, K1, Replit</dd></div>
+    </dl>
+  </header>
+
+  <main class="wrap case-body">
+    <div class="case-stats">
+      <div class="stat"><strong>335</strong><span>students registered</span></div>
+      <div class="stat"><strong>109</strong><span>majors represented</span></div>
+      <div class="stat"><strong>~100</strong><span>projects submitted</span></div>
+      <div class="stat"><strong>$14,000</strong><span>in cash prizes</span></div>
+    </div>
+
+    <section class="case-section">
+      <h2><span class="num">01</span>Overview</h2>
+      <div class="case-text">
+        <p>AI@USC was a two-day, in-person hackathon at Ginsburg Hall, hosted by HackSC with guidance from the President&rsquo;s AI Strategy Committee and support from USC&rsquo;s Undergraduate and Graduate Student Governments. K1 Investment Management was the primary sponsor, and Replit was a supporting sponsor.</p>
+        <p>The theme was &ldquo;For Trojans, by Trojans.&rdquo; Undergrad and grad students from any major, in teams of one to four, built AI tools for three areas of student life: career readiness, academic success, and campus community.</p>
+        <p>The event was built to be open to everyone, not just CS students. Registrants came from 109 majors, split almost evenly between undergraduates and graduate students.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2><span class="num">02</span>My <em>Role</em></h2>
+      <div class="case-text">
+        <!-- Draft: replace with what you personally did as a lead organizer. -->
+        <p>As a lead organizer, I helped plan and run the event, from shaping the theme and format to the weekend itself.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2><span class="num">03</span>How It <em>Worked</em></h2>
+      <div class="case-text">
+        <p>Teams formed after the Saturday opening ceremony, which featured speakers from K1, Replit, and USC, plus a Replit workshop. Projects were due online at 11 a.m. Sunday, with a prototype, a GitHub link, a demo video, and a slide deck.</p>
+        <p>Judges reviewed every submission, and ten finalists pitched in person on Sunday afternoon: three minutes to present and two for questions. The panel included USC Student Life staff, computing and AI faculty, and representatives from Replit and K1 portfolio companies. Projects were scored on:</p>
+        <ul class="case-list">
+          <li>Campus relevance: 30%</li>
+          <li>Technical and AI execution: 25%</li>
+          <li>Implementation and feasibility: 25%</li>
+          <li>User experience and design: 20%</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2><span class="num">04</span><em>Outcome</em></h2>
+      <div class="case-text">
+        <ul class="case-list">
+          <li><b>1st, QuestSC:</b> a game-style 3D map of campus with events, open spaces, live transit, and weekly plans matched to your interests.</li>
+          <li><b>2nd, Forge:</b> helps students find the right campus space to build a project, including access, training, cost, and free materials.</li>
+          <li><b>3rd, Trojan Arc:</b> personalized career planning with internship and research matching.</li>
+          <li><b>Special prizes:</b> Trojan Radar won the K1 Career Prize, Same Page SC won Best Use of Replit, and Labbe earned an honorable mention.</li>
+        </ul>
+        <p>The projects don&rsquo;t stop at the demo. Student government will work with the winning teams to explore putting their tools into practice on campus, and HackSC is reviewing every submission for common themes to share with the university.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2><span class="num">05</span>What I <em>Learned</em></h2>
+      <div class="case-text">
+        <!-- Draft copy; edit freely. -->
+        <p>A hackathon gets better when the problem is real. Asking students to build for their own campus, with a real chance of adoption, gave every team a reason to care about the people who would use what they made.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2><span class="num">&mdash;</span>In the <em>Press</em></h2>
+      <div class="case-text">
+        <ul class="case-list press">
+          <li><a href="https://today.usc.edu/students-prototype-ai-tools-to-help-trojans-navigate-campus-life/" target="_blank" rel="noopener">USC News &middot; Students prototype AI tools to help Trojans navigate campus life &#8599;</a></li>
+          <li><a href="https://dailytrojan.com/2026/11/18/students-compete-to-improve-campus-life-using-ai/" target="_blank" rel="noopener">Daily Trojan &middot; Students compete to improve campus life using AI &#8599;</a></li>
+          <li><a href="https://www.uscannenbergmedia.com/2026/11/16/usc-students-build-ai-tools-for-campus-life-at-two-day-hackathon/" target="_blank" rel="noopener">Annenberg Media &middot; USC students build AI tools for campus life at two-day hackathon &#8599;</a></li>
+          <li><a href="https://ai-usc.devpost.com/" target="_blank" rel="noopener">Devpost &middot; AI@USC project gallery &#8599;</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap case-end">
+    <svg class="branch sprig-end" aria-hidden="true" focusable="false"><use href="#sprig" /></svg>
+    <a class="back-home" href="../index.html#work">&larr; Back to home</a>
+    <p class="fine">© 2026 Sara Gold</p>
+  </footer>
+</body>
+</html>
