@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=DM+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../style.css?v=202611281536" />
 </head>
 <body class="case" style="--fc: var(--f-sky);">
   <!-- hand-drawn botanical branches, reused across the page with <use> -->
@@ -120,13 +120,18 @@
     </section>
 
     <figure class="shot natural thats-me">
-      <div class="me-wrap">
+      <div class="me-wrap" style="position:relative">
         <img src="../images/ai-usc/fireside.jpg" alt="Sara Gold, center, and another HackSC organizer interviewing Replit's CMO on stage" loading="lazy" />
-        <!-- handwritten "that's me!" pointing at Sara, drawn in the photo's own 2400×1350 coordinates -->
-        <svg class="me-note" viewBox="0 0 2400 1350" aria-hidden="true" focusable="false">
-          <text x="250" y="190" transform="rotate(-6 250 190)">that&rsquo;s me!</text>
-          <path d="M640 210 C 800 200, 900 260, 930 360" />
-          <path d="M890 330 L 932 372 L 958 318" />
+        <!-- handwritten "that's me!" pointing at Sara, drawn in the photo's own 2400×1350 coordinates.
+             Styled inline so it still renders right if a browser holds an old style.css. -->
+        <svg class="me-note" viewBox="0 0 2400 1350" aria-hidden="true" focusable="false"
+             style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible">
+          <text x="250" y="190" transform="rotate(-6 250 190)" fill="#fffcf0" font-size="150"
+                font-family="'Reenie Beanie', 'Bradley Hand', cursive">that&rsquo;s me!</text>
+          <g fill="none" stroke="#fffcf0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M640 210 C 800 200, 900 260, 930 360" />
+            <path d="M890 330 L 932 372 L 958 318" />
+          </g>
         </svg>
       </div>
       <figcaption>Me (center) interviewing Neha Jogani Narang, Replit&rsquo;s CMO, on stage · Photo: HackSC Media</figcaption>
