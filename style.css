@@ -928,3 +928,10 @@ symbol .pad { fill: var(--leaf); stroke: var(--accent); stroke-width: 1.1; vecto
   .plant-note i { display: none; }
   .plant-note b { margin: 0; }
 }
+
+/* PennyPay then/now screenshots */
+.shot a { display: block; border-radius: 10px; overflow: hidden; }
+.shot img { box-shadow: 0 1px 2px rgba(47, 58, 47, .08), 0 12px 30px -14px rgba(47, 58, 47, .3); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.shot a:hover img { transform: scale(1.015); }
+.then-now { padding-top: 24px; }
+.then-now figcaption b { font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }

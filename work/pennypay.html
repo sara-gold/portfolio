@@ -50,8 +50,8 @@
     </symbol>
   </svg>
   <!--
-    Case study page. Text marked "To fill in" is a prompt for you: replace it
-    with your own words. Each image slot is a <div class="shot-slot">; swap it for
+    Case study page. The Process, Outcome, and What I Learned text is a draft
+    written from the resume: edit it freely. Each image slot is a <div class="shot-slot">; swap it for
     <img src="../images/your-image.jpg" alt="what the image shows" />.
   -->
   <nav class="wrap case-nav">
@@ -75,9 +75,11 @@
 
   <div class="wrap">
     <figure class="shot shot-hero">
-        <div class="shot-slot" aria-hidden="true"></div>
-        <figcaption>Hero image: The redesigned navigation</figcaption>
-      </figure>
+      <a href="https://sara-gold.github.io/pennypay-site/" target="_blank" rel="noopener">
+        <img src="../images/pennypay-redesign.jpg" alt="The redesigned PennyPay homepage: a large headline, a live tip demo card, and a side navigation rail" />
+      </a>
+      <figcaption>The redesigned homepage, with a live tip demo you can try</figcaption>
+    </figure>
   </div>
 
   <main class="wrap case-body">
@@ -109,18 +111,31 @@
     <section class="case-section">
       <h2><span class="num">03</span>Process</h2>
       <div class="case-text">
-        <p class="todo"><span>To fill in</span>How you ran the user research (interviews? surveys? analytics?), the main pain points you found, and how you decided what to change in the navigation. A before/after sketch works great here.</p>
+        <!-- Draft copy written from the resume; edit freely. -->
+        <p>The original site explained PennyPay mostly in patent language: a dark slideshow, a headline about the Bitcoin Lightning Network, and links to PDFs. Going through user feedback, the recurring problem was that new visitors couldn&#x27;t tell what PennyPay does or why it matters.</p>
+        <p>So I rebuilt the site around the questions a visitor actually has, in order: what is it, why do small payments need it, how does a tip move, and who is it for. That became a live tip demo at the top, a simple comparison showing why card fees break small payments, a step-by-step ledger example, and plain-language summaries of the patents. Navigation moved to a compact side rail so every section is one click away.</p>
       </div>
     </section>
 
-    <div class="shot-pair">
-      <figure class="shot ">
-        <div class="shot-slot" aria-hidden="true"></div>
-        <figcaption>Before and after</figcaption>
+    <section class="case-section">
+      <h2><span class="num">&mdash;</span>Then <em>and</em> Now</h2>
+      <div class="case-text">
+        <p>The original site next to the redesign. Click either one to visit it.</p>
+      </div>
+    </section>
+
+    <div class="shot-pair then-now">
+      <figure class="shot">
+        <a href="https://pennypaytech.com/" target="_blank" rel="noopener">
+          <img src="../images/pennypay-live.jpg" alt="The original PennyPay site: a black header, a slideshow over a photo of coins, and patent-focused copy" />
+        </a>
+        <figcaption><b>Then</b> · the original site at pennypaytech.com</figcaption>
       </figure>
-      <figure class="shot ">
-        <div class="shot-slot" aria-hidden="true"></div>
-        <figcaption>Documentation or product content you wrote</figcaption>
+      <figure class="shot">
+        <a href="https://sara-gold.github.io/pennypay-site/" target="_blank" rel="noopener">
+          <img src="../images/pennypay-redesign.jpg" alt="The redesigned PennyPay site" />
+        </a>
+        <figcaption><b>Now</b> · my redesign</figcaption>
       </figure>
     </div>
 
@@ -128,14 +143,14 @@
       <h2><span class="num">04</span><em>Outcome</em></h2>
       <div class="case-text">
         <p>Navigation that makes complex financial workflows easier to follow, clearer documentation and product content for every audience, and a site better positioned in search.</p>
-        <p class="todo"><span>To fill in</span>Any results you can share: feedback from the team, metrics that moved, or what shipped.</p>
+        <p>The redesign gives users, partners, and prospective acquirers one place that explains the product, the economics, the patents, and the independent evaluation, in that order.</p>
       </div>
     </section>
 
     <section class="case-section">
       <h2><span class="num">05</span>What I <em>Learned</em></h2>
       <div class="case-text">
-        <p class="todo"><span>To fill in</span>One or two honest takeaways: what you&#x27;d do again, and what you&#x27;d do differently.</p>
+        <p>Writing for several audiences at once taught me to lead with the problem, not the technology. A visitor has to feel why a 5¢ payment is hard before a patent number means anything to them.</p>
       </div>
     </section>
   </main>

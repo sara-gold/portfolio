@@ -50,8 +50,8 @@
     </symbol>
   </svg>
   <!--
-    Case study page. Text marked "To fill in" is a prompt for you: replace it
-    with your own words. Each image slot is a <div class="shot-slot">; swap it for
+    Case study page. The Process, Outcome, and What I Learned text is a draft
+    written from the resume: edit it freely. Each image slot is a <div class="shot-slot">; swap it for
     <img src="../images/your-image.jpg" alt="what the image shows" />.
   -->
   <nav class="wrap case-nav">
@@ -108,7 +108,9 @@
     <section class="case-section">
       <h2><span class="num">03</span>Process</h2>
       <div class="case-text">
-        <p class="todo"><span>To fill in</span>The models and datasets you worked with, how you evaluated them, and the most surprising failure or bias you found. A chart or diagram of the pipeline would fit well.</p>
+        <!-- Draft copy written from the resume; edit freely. -->
+        <p>I started by exploring the NetFlow datasets in Pandas to understand what normal traffic looked like, then trained deep neural network models in PyTorch to flag flows that didn&#x27;t fit.</p>
+        <p>Beyond overall accuracy, I looked closely at where the models drew their classification boundaries: which kinds of traffic they confused, and where skewed data could make them miss real threats or flag harmless activity. I documented every step so someone new could repeat it.</p>
       </div>
     </section>
 
@@ -127,14 +129,14 @@
       <h2><span class="num">04</span><em>Outcome</em></h2>
       <div class="case-text">
         <p>Documented methodology and frameworks that incoming undergraduate cybersecurity cohorts now use for hands-on learning.</p>
-        <p class="todo"><span>To fill in</span>Key findings, accuracy numbers, or a paper or poster if there is one.</p>
+        <p>The clearest lesson was that a model can score well overall and still be blind to the traffic that matters most, which is why the documentation covers failure cases as carefully as results.</p>
       </div>
     </section>
 
     <section class="case-section">
       <h2><span class="num">05</span>What I <em>Learned</em></h2>
       <div class="case-text">
-        <p class="todo"><span>To fill in</span>One or two honest takeaways: what you&#x27;d do again, and what you&#x27;d do differently.</p>
+        <p>Good security research is as much about explaining limits as about building models. Writing for incoming students forced me to make every assumption explicit.</p>
       </div>
     </section>
   </main>
